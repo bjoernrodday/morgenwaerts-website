@@ -117,3 +117,11 @@ footer a { color: var(--grau); }
   .kopf { min-height: 200px; }
   h1 { font-size: 26px; }
 }
+
+/* Mehr von Björn Rodday (ChatGPT-Entwurf A) */
+.mehr { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(21,26,45,.06); }
+.mehr-app { display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: var(--tinte); padding-bottom: 14px; border-bottom: 1px solid var(--linie); }
+.mehr-app img { border-radius: 14px; flex: none; }
+.mehr-app .leise { color: var(--grau); }
+.mehr-app .link { color: var(--blau); text-decoration: underline; }
+.mehr-insta { margin: 14px 0 0; }
