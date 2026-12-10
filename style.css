@@ -125,3 +125,6 @@ footer a { color: var(--grau); }
 .mehr-app .leise { color: var(--grau); }
 .mehr-app .link { color: var(--blau); text-decoration: underline; }
 .mehr-insta { margin: 14px 0 0; }
+.laden { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: -4px 0 24px; }
+.laden img { display: block; height: 48px; width: auto; }
+.laden .stand { margin: 0; }
