@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morgenwärts – App zu den 17 Nachhaltigkeitszielen (SDGs) für iPhone und iPad</title>
 <meta name="description" content="Morgenwärts ist eine kostenlose App über die 17 Nachhaltigkeitsziele der Vereinten Nationen: Wissen, Kultur und Orte zum Mitmachen in Deutschland, Österreich, der Schweiz und Luxemburg.">
-<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://morgenwaerts.rodday.de/">
@@ -16,90 +15,1213 @@
 <meta property="og:url" content="https://morgenwaerts.rodday.de/">
 <meta property="og:image" content="https://morgenwaerts.rodday.de/bilder/regenbogen.jpg">
 <meta property="og:locale" content="de_DE">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Morgenwärts", "description": "Kostenlose App über die 17 Nachhaltigkeitsziele der Vereinten Nationen (SDGs): Wissen, Kultur und Orte zum Mitmachen in Deutschland, Österreich, der Schweiz und Luxemburg.", "operatingSystem": "iOS 15.0, iPadOS 15.0", "applicationCategory": "EducationalApplication", "inLanguage": "de", "url": "https://morgenwaerts.rodday.de/", "installUrl": "https://apps.apple.com/de/app/morgenw%C3%A4rts/id6845050406", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Björn Rodday", "url": "https://apps.rodday.de/"}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Morgenwärts",
+  "description": "Kostenlose App über die 17 Nachhaltigkeitsziele der Vereinten Nationen (SDGs): Wissen, Kultur und Orte zum Mitmachen in Deutschland, Österreich, der Schweiz und Luxemburg.",
+  "operatingSystem": "iOS 15.0, iPadOS 15.0",
+  "applicationCategory": "EducationalApplication",
+  "inLanguage": "de",
+  "url": "https://morgenwaerts.rodday.de/",
+  "installUrl": "https://apps.apple.com/de/app/morgenw%C3%A4rts/id6845050406",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Björn Rodday",
+    "url": "https://apps.rodday.de/"
+  }
+}
+</script>
+<style>
+@font-face {
+  font-family: Outfit;
+  src: url("schriften/Outfit-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("schriften/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("schriften/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --papier: #f6f3ee;
+  --tinte: #151a2d;
+  --blau: #19486a;
+  --grau: #5b6072;
+  --linie: #e2ddd4;
+  --rand: clamp(20px, 6vw, 104px);
+  --abstand: clamp(3rem, 6.5vw, 6rem);
+  --bild: clamp(276px, 29vw, 374px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.25rem;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 400 clamp(1rem, 1.45vw, 1.1875rem)/1.62 Inter, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Outfit, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.35vw, 3.625rem);
+  line-height: 1.06;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.4vw, 2.875rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--blau);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a,
+button,
+summary {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blau);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+
+::selection {
+  color: white;
+  background: var(--blau);
+}
+
+.innen {
+  width: min(calc(100% - 2 * var(--rand)), 1120px);
+  margin-inline: auto;
+}
+
+.sprung {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  left: 1rem;
+  padding: .6rem 1rem;
+  background: white;
+  border-radius: .5rem;
+  transform: translateY(-180%);
+}
+
+.sprung:focus {
+  transform: none;
+}
+
+/* Kopf und Navigation */
+
+.kopf {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(330px, 30vw, 464px);
+  padding-block: 2rem;
+  color: white;
+  background-color: var(--tinte);
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - clamp(148px, 13.4vw, 182px)),
+      rgba(21, 26, 45, .56) calc(100% - clamp(104px, 10.2vw, 136px)),
+      rgba(21, 26, 45, .76)
+    ),
+    url("bilder/regenbogen.jpg");
+  background-position: center, center 47%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.marke {
+  font: 700 clamp(3rem, 5.55vw, 4.875rem)/1 Outfit, system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.untertitel {
+  margin-top: .45rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.menue,
+.einstieg {
+  display: grid;
+  grid-template-columns: minmax(0, 54%) minmax(0, 40%);
+  justify-content: space-between;
+}
+
+.menue nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1rem, 3vw, 2.75rem);
+  padding-block: .6rem;
+  border-bottom: 1px solid var(--linie);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.menue a {
+  text-decoration: none;
+}
+
+.menue a:hover,
+.menue a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Einstieg */
+
+.einstieg {
+  align-items: start;
+  padding-bottom: var(--abstand);
+}
+
+.anfang {
+  padding-top: clamp(2rem, 3vw, 3rem);
+}
+
+.nutzen {
+  max-width: 49ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+.preis {
+  margin-top: 1.65rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 600;
+}
+
+.laden {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.badge {
+  flex: none;
+  border-radius: 10px;
+}
+
+.badge img {
+  width: auto;
+  height: 56px;
+}
+
+.hinweis {
+  color: var(--grau);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.hinweis span {
+  display: block;
+}
+
+.ansicht {
+  display: block;
+  width: min(100%, var(--bild));
+  height: auto;
+  justify-self: center;
+  border-radius: clamp(22px, 2.3vw, 32px);
+  box-shadow:
+    0 1px 5px rgba(21, 26, 45, .07),
+    0 16px 42px -10px rgba(21, 26, 45, .19);
+}
+
+picture.ansicht img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.start {
+  position: relative;
+  margin-top: calc(-1 * var(--bild) * .68 - 64px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .52),
+    0 3px 8px rgba(21, 26, 45, .09),
+    0 18px 48px -8px rgba(21, 26, 45, .22);
+}
+
+/* Drei Einblicke in die App */
+
+.kapitel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 7%;
+  padding-block: var(--abstand);
+  border-top: 1px solid var(--linie);
+}
+
+.kapitel .ansicht {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(100%, 356px);
+}
+
+.kapitel .text {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  max-width: 25em;
+}
+
+.kapitel.umgekehrt .ansicht {
+  grid-column: 2;
+}
+
+.kapitel.umgekehrt .text {
+  grid-column: 1;
+}
+
+.rubrik {
+  margin-bottom: 1rem;
+  color: var(--blau);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.kapitel h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.06;
+}
+
+.kapitel .zusatz {
+  margin-top: 1.6rem;
+  color: var(--grau);
+  font-size: .9375em;
+}
+
+/* Projekt und Download */
+
+.band {
+  background: #e8edef;
+}
+
+.zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 59%);
+  justify-content: space-between;
+  align-items: start;
+  padding-block: var(--abstand);
+}
+
+.datenschutz {
+  margin-top: .65rem;
+  font-weight: 600;
+}
+
+.zweiter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 2.25rem;
+  border-top: 1px solid rgba(25, 72, 106, .2);
+}
+
+.zweiter .laden {
+  margin: 0;
+}
+
+.zweiter .hinweis strong {
+  display: block;
+  color: var(--tinte);
+  font-size: 1.0625rem;
+}
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 25rem;
+  color: var(--blau);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.qr img {
+  flex: none;
+  width: 140px;
+  padding: 17px;
+  background: white;
+}
+
+/* Gemeinsam nutzen */
+
+.gemeinsam {
+  padding-block: var(--abstand);
+}
+
+.teile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 7%;
+  margin-top: 2.5rem;
+}
+
+dt {
+  margin-bottom: .2rem;
+  font-weight: 600;
+}
+
+dd + dt {
+  margin-top: 1.3rem;
+}
+
+.empfehlung {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 6px rgba(21, 26, 45, .045);
+}
+
+.empfehlung p {
+  margin-block: 1.15rem 1.4rem;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button {
+  padding: .75rem 1.25rem;
+  border: 0;
+  border-radius: .6rem;
+  background: var(--blau);
+  color: white;
+  font: 600 1rem/1.4 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--tinte);
+}
+
+[role="status"] {
+  color: var(--blau);
+  font-size: .9375rem;
+}
+
+[role="status"]:not(:empty) {
+  display: block;
+  margin-top: .75rem;
+}
+
+/* Häufige Fragen */
+
+#hilfe {
+  border-top: 1px solid var(--linie);
+}
+
+details {
+  border-bottom: 1px solid var(--linie);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  font-weight: 600;
+  line-height: 1.42;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--blau), var(--blau)) center / 100% 2px no-repeat,
+    linear-gradient(var(--blau), var(--blau)) center / 2px 100% no-repeat;
+}
+
+details[open] summary::after {
+  background-size: 100% 2px, 0 0;
+}
+
+summary:hover,
+details[open] summary {
+  color: var(--blau);
+}
+
+.antwort {
+  padding: 0 1.5rem 1.5rem 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.quellen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-block: .5rem;
+}
+
+/* Kontakt und weitere Angebote */
+
+#kontakt {
+  padding-top: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+address a {
+  font-size: 1.125em;
+  font-weight: 600;
+}
+
+.mehr {
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--linie);
+  color: var(--grau);
+  font-size: .9375rem;
+}
+
+.mehr h2 {
+  color: var(--tinte);
+  font-size: 1.4rem;
+  letter-spacing: -.015em;
+}
+
+.links,
+.firmamentum,
+footer,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.links {
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+
+.firmamentum {
+  flex-wrap: nowrap;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.firmamentum img {
+  flex: none;
+  border-radius: 12px;
+}
+
+.firmamentum strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.firmamentum:hover strong {
+  text-decoration-thickness: 2px;
+}
+
+.firmamentum span span {
+  display: block;
+  color: var(--grau);
+}
+
+footer {
+  justify-content: space-between;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid var(--linie);
+  color: var(--grau);
+  font-size: .875rem;
+}
+
+/* Rechner mit begrenzter Bildschirmhöhe */
+
+@media (min-width: 1001px) and (max-height: 950px) {
+  .kopf {
+    min-height: clamp(330px, min(30vw, calc(100vh - 446px)), 464px);
+  }
+
+  .menue nav {
+    padding-block: 0;
+  }
+
+  .anfang {
+    padding-top: 1rem;
+  }
+
+  .nutzen {
+    margin-top: .75rem;
+  }
+
+  .preis {
+    margin-top: .875rem;
+  }
+
+  .anfang .laden {
+    margin-top: .625rem;
+  }
+
+  .start {
+    margin-top: calc(-1 * var(--bild) * .68 - 45px);
+  }
+}
+
+/* Kleinere Rechner und Tablets */
+
+@media (max-width: 1000px) {
+  :root {
+    --rand: 5vw;
+  }
+
+  .menue,
+  .einstieg {
+    grid-template-columns: minmax(0, 53%) minmax(0, 43%);
+  }
+
+  .menue nav {
+    justify-content: space-between;
+    column-gap: .6rem;
+    font-size: .9375rem;
+  }
+
+  .laden {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .start {
+    margin-top: calc(-1 * var(--bild) * .5 - 64px);
+  }
+
+  .teile {
+    column-gap: 4%;
+  }
+
+  .zeile {
+    grid-template-columns: minmax(0, 33%) minmax(0, 62%);
+  }
+
+  .links {
+    justify-content: flex-start;
+    gap: .25rem 2rem;
+  }
+
+  .firmamentum {
+    width: 100%;
+    margin-bottom: .75rem;
+  }
+}
+
+/* Handy */
+
+@media (max-width: 740px) {
+  :root {
+    --rand: clamp(20px, 5.65vw, 36px);
+    --bild: 326px;
+  }
+
+  .innen {
+    max-width: 33rem;
+  }
+
+  .kopf {
+    min-height: clamp(210px, 60vw, 310px);
+    padding-block: 1.25rem;
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent calc(100% - 115px),
+        rgba(21, 26, 45, .55) calc(100% - 85px),
+        rgba(21, 26, 45, .76)
+      ),
+      url("bilder/regenbogen.jpg");
+  }
+
+  .marke {
+    font-size: clamp(2.5rem, 11.4vw, 3.5rem);
+  }
+
+  .untertitel {
+    margin-top: .25rem;
+    font-size: 1.0625rem;
+  }
+
+  .menue,
+  .teile,
+  .zeile {
+    display: block;
+  }
+
+  .menue nav {
+    justify-content: space-between;
+    padding-block: .25rem;
+    font-size: clamp(.875rem, 3.9vw, 1rem);
+  }
+
+  .einstieg,
+  .kapitel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .anfang {
+    padding-top: 1.65rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8.95vw, 2.75rem);
+  }
+
+  .nutzen {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.52;
+  }
+
+  .preis {
+    margin-top: 1.2rem;
+    font-size: .96875rem;
+  }
+
+  .laden {
+    margin-top: .8rem;
+  }
+
+  .badge img {
+    height: 50px;
+  }
+
+  .hinweis {
+    font-size: .875rem;
+  }
+
+  .start {
+    width: min(94%, var(--bild));
+    margin-top: 0;
+  }
+
+  .kapitel .ansicht,
+  .kapitel.umgekehrt .ansicht {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(94%, var(--bild));
+  }
+
+  .kapitel .text,
+  .kapitel.umgekehrt .text {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    max-width: none;
+  }
+
+  .kapitel h2,
+  .zeile h2 {
+    margin-bottom: 1.15rem;
+  }
+
+  .kapitel h2 {
+    font-size: clamp(2rem, 8.6vw, 2.75rem);
+  }
+
+  .rubrik {
+    margin-bottom: .65rem;
+  }
+
+  .qr {
+    display: none;
+  }
+
+  .zweiter {
+    padding-block: 1.75rem;
+  }
+
+  .teile {
+    margin-top: 1.5rem;
+  }
+
+  .empfehlung {
+    margin-top: 2rem;
+  }
+
+  .antwort {
+    padding-right: 0;
+  }
+
+  .mehr {
+    padding-block: 1.75rem;
+  }
+
+  .links {
+    display: block;
+    margin-top: 1.15rem;
+  }
+
+  .firmamentum {
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  footer,
+  footer nav {
+    gap: .25rem 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --rand: 16px;
+  }
+
+  .menue nav {
+    font-size: .8125rem;
+  }
+
+  .preis {
+    font-size: .90625rem;
+  }
+
+  footer nav {
+    column-gap: .75rem;
+    font-size: .8125rem;
+  }
+}
+
+@media (forced-colors: active) {
+  summary::after {
+    content: "+";
+    background: none;
+    line-height: 1;
+    text-align: center;
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  button {
+    border: 1px solid ButtonText;
+  }
+
+  .kopf {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+</style>
 </head>
 <body>
-<header class="kopf"><div class="innen">
-  <a class="marke" href="./">Morgenwärts</a>
-  <div class="unter">Die 17 Nachhaltigkeitsziele</div>
-</div></header>
-<nav class="leiste"><div class="innen">
-  <a href="./" aria-current="page">Hilfe</a>
-  <a href="datenschutz.html">Datenschutz</a>
-  <a href="impressum.html">Impressum</a>
-</div></nav>
+
+<a class="sprung" href="#app">Zum Inhalt</a>
+
+<header>
+  <div class="kopf">
+    <div class="innen">
+      <div class="marke">Morgenwärts</div>
+      <div class="untertitel">Die 17 Nachhaltigkeitsziele</div>
+    </div>
+  </div>
+
+  <div class="innen menue">
+    <nav aria-label="Hauptmenü">
+      <a href="#app">Die App</a>
+      <a href="#hilfe">Häufige Fragen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
 
 <main>
-<div class="app">
-  <img src="bilder/icon.png" alt="App-Symbol von Morgenwärts">
-  <div>
-    <h1>Morgenwärts</h1>
-    <p class="stand">Kostenlos, ohne Werbung, ohne Konto</p>
+  <div class="innen">
+
+    <section class="einstieg" id="app" aria-labelledby="einstieg-titel">
+      <div class="anfang">
+        <h1 id="einstieg-titel">Was haben die 17&nbsp;Ziele mit Dir zu tun?</h1>
+
+        <p class="nutzen">Morgenwärts zeigt Dir, was die 17 Ziele der Vereinten Nationen bedeuten. Entdecke dazu Kunst und Kultur und finde Orte zum Mitmachen in Deiner Nähe.</p>
+
+        <p class="preis">Kostenlos, ohne Werbung, ohne Konto</p>
+
+        <div class="laden">
+          <a class="badge" href="https://apps.apple.com/de/app/morgenw%C3%A4rts/id6845050406">
+            <img src="bilder/app-store-de.svg" alt="Laden im App Store" width="144" height="48">
+          </a>
+          <p class="hinweis">Für iPhone und iPad. <span>Eine Android-Version ist in Vorbereitung.</span></p>
+        </div>
+      </div>
+
+      <picture class="ansicht start">
+        <source media="(max-width: 740px)" srcset="bilder/app_ziele.jpg">
+        <img
+          src="bilder/app_start.jpg"
+          alt="Die ersten Nachhaltigkeitsziele in Morgenwärts sind Keine Armut, Kein Hunger und Gesundheit und Wohlergehen."
+          width="603"
+          height="1311"
+          fetchpriority="high">
+      </picture>
+    </section>
+
+    <section class="kapitel" aria-labelledby="ziele-titel">
+      <div class="text">
+        <p class="rubrik">Agenda 2030</p>
+        <h2 id="ziele-titel">Die 17&nbsp;Ziele verstehen</h2>
+
+        <p>2015 haben sich alle 193 Staaten der Vereinten Nationen auf 17 Ziele für nachhaltige Entwicklung geeinigt. Bis 2030 sollen sie erreicht sein.</p>
+
+        <p>Tipp auf ein Ziel, das Dich interessiert. Bei Ziel 13 erfährst Du zum Beispiel, was Bildung mit Klimaschutz zu tun hat.</p>
+      </div>
+
+      <picture class="ansicht">
+        <source media="(max-width: 740px)" srcset="bilder/app_ziel13.jpg">
+        <img
+          src="bilder/app_ziele.jpg"
+          alt="Nachhaltigkeitsziele in Morgenwärts, darunter Ziel 13 – Maßnahmen zum Klimaschutz."
+          width="603"
+          height="1311"
+          loading="lazy"
+          decoding="async">
+      </picture>
+    </section>
+
+    <section class="kapitel umgekehrt" aria-labelledby="kultur-titel">
+      <div class="text">
+        <p class="rubrik">Kultur-Blick</p>
+        <h2 id="kultur-titel">Kunst und Kultur entdecken</h2>
+
+        <p>Was hat ein Gedicht mit Klimaschutz zu tun?</p>
+
+        <p>Für das Videogedicht <span lang="en">„Rise: From One Island to Another“</span> reisen Kathy Jetñil-Kijiner von den Marshallinseln und Aka Niviâna aus Grönland zueinander und tragen ein gemeinsames Gedicht vor.</p>
+
+        <p>Den Link dazu findest Du im „Kultur-Blick“ bei Ziel 13.</p>
+      </div>
+
+      <img
+        class="ansicht"
+        src="bilder/app_kultur.jpg"
+        alt="Die Ansicht zu Ziel 13 zeigt einen Fakt zum Pariser Abkommen mit Quellenangabe und den Kultur-Blick auf das Videogedicht."
+        width="603"
+        height="1311"
+        loading="lazy"
+        decoding="async">
+    </section>
+
+    <section class="kapitel" aria-labelledby="naehe-titel">
+      <div class="text">
+        <p class="rubrik">Ortssuche</p>
+        <h2 id="naehe-titel">In Deiner Nähe mitmachen</h2>
+
+        <p>Gib Deine Postleitzahl ein und wähle den Umkreis für Deine Suche. Du kannst Dir auch gezielt Orte anzeigen lassen, die zu einem der 17 Ziele passen.</p>
+
+        <p>In Deutschland, Österreich, der Schweiz und Luxemburg findest Du fast 60.000 Orte zum Mitmachen und nachhaltigen Einkaufen.</p>
+
+        <p class="zusatz">Dazu kommen Termine und Hintergrundwissen zu nachhaltiger Entwicklung.</p>
+      </div>
+
+      <img
+        class="ansicht"
+        src="bilder/app_naehe.jpg"
+        alt="Ortssuche rund um die Postleitzahl 04109 mit zehn Kilometern Umkreis. Einer der Treffer ist der Kunstverein Leipzig."
+        width="603"
+        height="1311"
+        loading="lazy"
+        decoding="async">
+    </section>
+
   </div>
-</div>
-<div class="laden">
-  <a href="https://apps.apple.com/de/app/morgenw%C3%A4rts/id6845050406"><img src="bilder/app-store-de.svg" alt="Laden im App Store" width="144" height="48"></a>
-  <span class="stand">Für iPhone und iPad. Android folgt bald.</span>
-</div>
 
-<p>2015 haben sich alle Staaten der Vereinten Nationen auf 17 Ziele für nachhaltige Entwicklung geeinigt. Morgenwärts zeigt, worum es bei jedem Ziel geht, was Kunst und Kultur dazu sagen und wo Du in Deiner Nähe mitmachen oder nachhaltig einkaufen kannst. Dazu kommen Termine, Hintergrundwissen und Bildung für nachhaltige Entwicklung.</p>
+  <div class="band">
+    <div class="innen">
 
-<h2>Häufige Fragen</h2>
+      <section class="zeile" aria-labelledby="projekt-titel">
+        <h2 id="projekt-titel">Wer hinter Morgenwärts steckt</h2>
 
-<details class="frage">
-  <summary>Kostet die App etwas?</summary>
-  <p>Nein. Morgenwärts ist kostenlos, ohne Werbung und ohne Käufe in der App. Du brauchst kein Konto.</p>
-</details>
+        <div>
+          <p>Ich bin Björn Rodday. Morgenwärts ist mein privates Projekt und kein Angebot der Vereinten Nationen. Zu jedem Fakt findest Du in der App die Quelle.</p>
 
-<details class="frage">
-  <summary>Woher kommen die Fakten?</summary>
-  <p>Jeder Fakt nennt seine Quelle, meist Berichte der Vereinten Nationen, von Bundesämtern oder Forschungseinrichtungen. Die Zahlen werden regelmäßig geprüft und aktualisiert.</p>
-</details>
+          <p>Du brauchst kein Konto. Die App kommt ohne Werbung und ohne Tracking aus. Deine Postleitzahl und Dein Standort bleiben auf Deinem Gerät.</p>
 
-<details class="frage">
-  <summary>Wie bleibt die App aktuell?</summary>
-  <p>Beim Start schaut die App nach, ob es neue Inhalte gibt, etwa neue Termine oder Zahlen, und lädt sie herunter. Ohne Internet zeigt sie die Inhalte, die sie schon hat.</p>
-</details>
+          <a class="datenschutz" href="datenschutz.html">Mehr zum Datenschutz</a>
+        </div>
+      </section>
 
-<details class="frage">
-  <summary>Warum fragt die App nach meinem Standort?</summary>
-  <p>Nur wenn Du unter „Mitmachen“ oder „Einkaufen“ auf „Mit Standort suchen“ tippst. Die App bestimmt daraus auf Deinem Gerät die nächste Postleitzahl und zeigt Orte in der Nähe. Der Standort wird nicht gespeichert und nicht verschickt. Du kannst stattdessen auch einfach Deine Postleitzahl eingeben.</p>
-</details>
+      <div class="zweiter">
+        <div class="laden">
+          <a class="badge" href="https://apps.apple.com/de/app/morgenw%C3%A4rts/id6845050406">
+            <img src="bilder/app-store-de.svg" alt="Laden im App Store" width="144" height="48" loading="lazy">
+          </a>
+          <p class="hinweis">
+            <strong>Morgenwärts</strong>
+            <span>Kostenlos für iPhone und iPad</span>
+          </p>
+        </div>
 
-<details class="frage">
-  <summary>Für welche Orte gibt es die Suche?</summary>
-  <p>Für Deutschland, Österreich, die Schweiz und Luxemburg. Wähl Dein Land und gib Deine Postleitzahl ein.</p>
-</details>
+        <figure class="qr">
+          <img
+            src="bilder/qr_app_store.png"
+            alt="QR-Code zu Morgenwärts im App Store"
+            width="420"
+            height="420"
+            loading="lazy">
+          <figcaption>Scanne den QR-Code mit Deinem iPhone oder iPad, um Morgenwärts im App Store zu öffnen.</figcaption>
+        </figure>
+      </div>
 
-<details class="frage">
-  <summary>Ein Ort fehlt oder ist falsch eingetragen. Was kann ich tun?</summary>
-  <p>Die Orte stammen aus <a href="https://www.openstreetmap.org">OpenStreetMap</a> und von der <a href="https://kartevonmorgen.org">Karte von morgen</a>. Beide kannst Du selbst ergänzen und verbessern. In der App erscheinen die Änderungen, sobald ich die Daten das nächste Mal abrufe. Die Postleitzahlen der Schweiz stammen von swisstopo, die für Luxemburg von der luxemburgischen Katasterverwaltung (Administration du cadastre et de la topographie).</p>
-</details>
+    </div>
+  </div>
 
-<details class="frage">
-  <summary>Ich habe einen Fehler gefunden oder eine Idee.</summary>
-  <p>Schreib mir gern an <a href="mailto:apps@rodday.de?subject=Morgenw%C3%A4rts">apps@rodday.de</a>. Hilfreich ist, wenn Du dazuschreibst, auf welcher Seite der App Du warst und welches Gerät Du nutzt.</p>
-</details>
+  <div class="innen">
 
-<h2>Mehr von Björn Rodday</h2>
-<div class="mehr">
-  <a class="mehr-app" href="https://apps.apple.com/de/app/firmamentum-sternbilder/id6836230784">
-    <img src="bilder/firmamentum.png" alt="App-Symbol von Firmamentum" width="64" height="64">
-    <span><strong>Firmamentum: Sternbilder</strong><br><span class="leise">Der Sternenhimmel aus acht Kulturen – live über Dir.</span><br><span class="link">Zum App Store</span></span>
-  </a>
-  <p class="mehr-insta"><strong>Alle meine Apps</strong> <a href="https://apps.rodday.de/">apps.rodday.de</a></p>
-  <p class="mehr-insta"><strong>Mein Instagram-Kanal</strong> <a href="https://www.instagram.com/bjoern_rodday/">@bjoern_rodday</a></p>
-</div>
+    <section class="gemeinsam" aria-labelledby="gemeinsam-titel">
+      <h2 id="gemeinsam-titel">Morgenwärts gemeinsam nutzen</h2>
 
-<h2>Kontakt</h2>
-<p>Björn Rodday · <a href="mailto:apps@rodday.de">apps@rodday.de</a></p>
+      <div class="teile">
+        <dl>
+          <dt>Im Unterricht</dt>
+          <dd>Wählt ein Ziel und schaut Euch die Quelle zu einem Fakt an. Was erfahrt Ihr dort noch?</dd>
+
+          <dt>Im Verein</dt>
+          <dd>Gebt Eure Postleitzahl ein und sucht einen Ort, an dem Ihr gemeinsam mitmachen möchtet.</dd>
+
+          <dt>Im Workshop</dt>
+          <dd>Seht Euch das Videogedicht zu Ziel 13 an. Welches Bild bleibt Euch im Kopf? Sprecht darüber.</dd>
+        </dl>
+
+        <div class="empfehlung">
+          <h3>Zum Weitergeben</h3>
+
+          <p id="empfehlung">Mit Morgenwärts kannst Du die 17 Nachhaltigkeitsziele entdecken und Orte zum Mitmachen in Deiner Nähe finden. Die App ist kostenlos, ohne Werbung und ohne Konto. Mehr dazu auf https://morgenwaerts.rodday.de/</p>
+
+          <button type="button" id="kopieren" hidden>Text kopieren</button>
+          <span id="meldung" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="zeile" id="hilfe" aria-labelledby="hilfe-titel">
+      <h2 id="hilfe-titel">Häufige Fragen</h2>
+
+      <div>
+        <details>
+          <summary>Kostet die App etwas?</summary>
+          <p class="antwort">Nein. Morgenwärts ist kostenlos. Es gibt keine Werbung und keine Käufe in der App. Du brauchst kein Konto.</p>
+        </details>
+
+        <details>
+          <summary>Gibt es Morgenwärts für Android?</summary>
+          <p class="antwort">Noch nicht. Ein geschlossener Test ist in Vorbereitung. Wann die Android-Version erscheint, ist noch offen. Sobald sie verfügbar ist, findest Du den Link auf dieser Seite.</p>
+        </details>
+
+        <details>
+          <summary>Woher kommen die Fakten?</summary>
+          <p class="antwort">Bei jedem Fakt steht die Quelle. Meist sind das Berichte der Vereinten Nationen, von Bundesämtern oder Forschungseinrichtungen. Die Zahlen werden regelmäßig geprüft und aktualisiert.</p>
+        </details>
+
+        <details>
+          <summary>Wie bleibt die App aktuell?</summary>
+          <p class="antwort">Beim Start prüft die App, ob es neue Inhalte gibt, etwa Termine oder Zahlen, und lädt sie herunter. Ohne Internet zeigt sie Dir die Inhalte, die sie schon hat.</p>
+        </details>
+
+        <details>
+          <summary>Kann ich die App ohne Internet nutzen?</summary>
+          <p class="antwort">Ja, Du kannst alle Inhalte lesen, die die App schon geladen hat. Für neue Inhalte und zum Öffnen von Links brauchst Du eine Internetverbindung.</p>
+        </details>
+
+        <details>
+          <summary>Warum fragt die App nach meinem Standort?</summary>
+          <p class="antwort">Die App fragt nur dann nach Deinem Standort, wenn Du unter „Mitmachen“ oder „Einkaufen“ die Suche per Standort auswählst. Damit bestimmt sie auf Deinem Gerät die nächstgelegene Postleitzahl und zeigt Dir Orte in der Nähe. Deinen Standort speichert und verschickt sie nicht. Du kannst stattdessen einfach Deine Postleitzahl eingeben.</p>
+        </details>
+
+        <details>
+          <summary>Für welche Orte gibt es die Suche?</summary>
+          <p class="antwort">Für Deutschland, Österreich, die Schweiz und Luxemburg. Wähle Dein Land und gib Deine Postleitzahl ein.</p>
+        </details>
+
+        <details>
+          <summary>Ein Ort fehlt oder ist falsch eingetragen. Was kann ich tun?</summary>
+          <div class="antwort">
+            <p>Die Orte stammen aus zwei Karten, die Du selbst ergänzen und verbessern kannst.</p>
+
+            <div class="quellen">
+              <a href="https://www.openstreetmap.org">OpenStreetMap</a>
+              <a href="https://kartevonmorgen.org">Karte von morgen</a>
+            </div>
+
+            <p>Deine Änderungen erscheinen in der App, sobald ich die Daten das nächste Mal abrufe.</p>
+
+            <p>Die Postleitzahlen der Schweiz stammen von swisstopo, die für Luxemburg von der luxemburgischen Katasterverwaltung (<span lang="fr">Administration du cadastre et de la topographie</span>).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Ich habe einen Fehler gefunden oder eine Idee.</summary>
+          <div class="antwort">
+            <p>Schreib mir gern. Es hilft mir, wenn Du dazuschreibst, auf welcher Seite der App Du warst und welches Gerät Du nutzt.</p>
+            <a href="mailto:apps@rodday.de?subject=Morgenw%C3%A4rts">apps@rodday.de</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="zeile" id="kontakt" aria-labelledby="kontakt-titel">
+      <h2 id="kontakt-titel">Kontakt</h2>
+
+      <address>
+        Björn Rodday<br>
+        <a href="mailto:apps@rodday.de">apps@rodday.de</a>
+      </address>
+    </section>
+
+    <aside class="mehr" aria-labelledby="mehr-titel">
+      <h2 id="mehr-titel">Mehr von Björn Rodday</h2>
+
+      <div class="links">
+        <a class="firmamentum" href="https://apps.apple.com/de/app/firmamentum-sternbilder/id6836230784">
+          <img
+            src="bilder/firmamentum.png"
+            alt=""
+            width="48"
+            height="48"
+            loading="lazy">
+          <span>
+            <strong>Firmamentum: Sternbilder</strong>
+            <span>Der Sternenhimmel aus acht Kulturen – live über Dir.</span>
+          </span>
+        </a>
+
+        <div>Alle meine Apps · <a href="https://apps.rodday.de/">apps.rodday.de</a></div>
+
+        <div>Instagram · <a href="https://www.instagram.com/bjoern_rodday/">@bjoern_rodday</a></div>
+      </div>
+    </aside>
+
+  </div>
 </main>
 
-<footer>
+<footer class="innen">
   <span>© 2026 Björn Rodday</span>
-  <a href="./">Hilfe</a>
-  <a href="datenschutz.html">Datenschutz</a>
-  <a href="impressum.html">Impressum</a>
+
+  <nav aria-label="Fußzeile">
+    <a href="#hilfe">Häufige Fragen</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="impressum.html">Impressum</a>
+  </nav>
 </footer>
+
+<script>
+  const knopf = document.getElementById('kopieren');
+  const absatz = document.getElementById('empfehlung');
+  const meldung = document.getElementById('meldung');
+
+  knopf.hidden = false;
+  knopf.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(absatz.textContent.trim());
+      meldung.textContent = 'Text kopiert.';
+    } catch {
+      const auswahl = window.getSelection();
+      auswahl.removeAllRanges();
+      auswahl.selectAllChildren(absatz);
+      meldung.textContent = 'Der Text ist markiert. Du kannst ihn jetzt über das Menü Deines Geräts kopieren.';
+    }
+  });
+</script>
 </body>
 </html>
